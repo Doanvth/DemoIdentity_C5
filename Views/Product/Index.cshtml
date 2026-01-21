@@ -1,0 +1,16 @@
+﻿@model List<Product>
+
+<h2>Danh sách sản phẩm</h2>
+<a asp-action="Create" class="btn btn-primary">Thêm sản phẩm</a>
+
+<table class="table">
+    @foreach (var p in Model)
+    {
+        <tr>
+            <td>@p.Name</td>
+            <td>
+                <a asp-action="Details" asp-route-id="@p.Id">Xem chi tiết</a>
+            </td>
+        </tr>
+    }
+</table>

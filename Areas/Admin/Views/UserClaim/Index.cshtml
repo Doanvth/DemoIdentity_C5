@@ -1,0 +1,40 @@
+﻿@model IEnumerable<PolyDemo.Models.ViewModels.UserClaimVM>
+
+<h2>Quản lý User Claim</h2>
+
+<table class="table table-bordered">
+    <thead>
+        <tr>
+            <th>Email</th>
+            <th>Claims</th>
+            <th>Action</th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var user in Model)
+        {
+            <tr>
+                <td>@user.Email</td>
+                <td>
+                    @foreach (var claim in user.Claims)
+                    {
+                        <span class="badge bg-primary">
+                            @claim
+                            <a asp-action="Delete"
+                               asp-route-userId="@user.UserId"
+                               asp-route-claimType="@claim"
+                               class="text-white ms-1">x</a>
+                        </span>
+                    }
+                </td>
+                <td>
+                    <a asp-action="Create"
+                       asp-route-userId="@user.UserId"
+                       class="btn btn-sm btn-success">
+                        + Add Claim
+                    </a>
+                </td>
+            </tr>
+        }
+    </tbody>
+</table>

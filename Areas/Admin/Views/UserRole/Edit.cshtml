@@ -1,0 +1,35 @@
+﻿@model PolyDemo.Models.ApplicationUser
+@{
+    Layout = "~/Areas/Admin/Views/Shared/_AdminLayout.cshtml";
+}
+@{
+    var roles = ViewBag.AllRoles as List<Microsoft.AspNetCore.Identity.IdentityRole>;
+    var userRoles = ViewBag.UserRoles as IList<string>;
+}
+
+<h3>Phân quyền cho @Model.Email</h3>
+
+<table class="table">
+    @foreach (var role in roles)
+    {
+        <tr>
+            <td>@role.Name</td>
+            <td>
+                <form asp-area="Admin"
+                      asp-controller="UserRole"
+                      asp-action="UpdateRole"
+                      method="post">
+                    <input type="hidden" name="userId" value="@Model.Id" />
+                    <input type="hidden" name="roleName" value="@role.Name" />
+                    <input type="checkbox"
+                           name="isSelected"
+                           value="true"
+                    @(userRoles.Contains(role.Name) ? "checked" : "")
+                           onchange="this.form.submit()" />
+                </form>
+            </td>
+        </tr>
+    }
+</table>
+
+<a asp-action="Index" class="btn btn-secondary">Quay lại</a>

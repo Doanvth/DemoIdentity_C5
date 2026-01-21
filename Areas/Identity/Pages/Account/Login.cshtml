@@ -1,0 +1,84 @@
+﻿@page
+@model LoginModel
+@{
+    ViewData["Title"] = "Đăng nhập";
+}
+
+<div class="container d-flex justify-content-center align-items-center min-vh-100">
+    <div class="card shadow-lg border-0 login-card">
+        <div class="card-body p-4">
+            <h3 class="text-center mb-4 text-orange fw-bold">
+                Đăng nhập hệ thống
+            </h3>
+
+            <form method="post">
+                <div asp-validation-summary="ModelOnly" class="text-danger mb-3"></div>
+
+                <div class="form-floating mb-3">
+                    <input asp-for="Input.Email"
+                           class="form-control"
+                           placeholder="name@example.com"
+                           autocomplete="username" />
+                    <label asp-for="Input.Email">Email</label>
+                    <span asp-validation-for="Input.Email" class="text-danger"></span>
+                </div>
+
+                <div class="form-floating mb-3">
+                    <input asp-for="Input.Password"
+                           class="form-control"
+                           placeholder="Password"
+                           autocomplete="current-password" />
+                    <label asp-for="Input.Password">Mật khẩu</label>
+                    <span asp-validation-for="Input.Password" class="text-danger"></span>
+                </div>
+
+                <div class="form-check mb-3">
+                    <input class="form-check-input" asp-for="Input.RememberMe" />
+                    <label class="form-check-label" asp-for="Input.RememberMe">
+                        Ghi nhớ đăng nhập
+                    </label>
+                </div>
+
+                <button type="submit" class="btn btn-orange w-100 mb-3">
+                    Đăng nhập
+                </button>
+
+                <div class="text-center small">
+                    <a asp-page="./ForgotPassword" class="text-decoration-none">
+                        Quên mật khẩu?
+                    </a>
+                    <br />
+                    <a asp-page="./Register" asp-route-returnUrl="@Model.ReturnUrl"
+                       class="text-decoration-none">
+                        Đăng ký tài khoản mới
+                    </a>
+                </div>
+            </form>
+
+            @if ((Model.ExternalLogins?.Count ?? 0) > 0)
+            {
+                <hr />
+                <div class="text-center">
+                    <p class="fw-semibold mb-2">Hoặc đăng nhập bằng</p>
+                    <form asp-page="./ExternalLogin"
+                          asp-route-returnUrl="@Model.ReturnUrl"
+                          method="post">
+                        @foreach (var provider in Model.ExternalLogins!)
+                        {
+                            <button type="submit"
+                                    class="btn btn-outline-orange me-2 mb-2"
+                                    name="provider"
+                                    value="@provider.Name">
+                                @provider.DisplayName
+                            </button>
+                        }
+                    </form>
+                </div>
+            }
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

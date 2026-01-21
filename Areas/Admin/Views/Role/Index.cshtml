@@ -1,0 +1,40 @@
+﻿@model IEnumerable<PolyDemo.Models.ViewModels.RoleVM>
+
+@{
+    Layout = "~/Areas/Admin/Views/Shared/_AdminLayout.cshtml";
+}
+<h2>Quản lý Role</h2>
+
+@if (TempData["Error"] != null)
+{
+    <div class="alert alert-danger">@TempData["Error"]</div>
+}
+
+<a asp-action="Create" class="btn btn-success mb-3">+ Thêm Role</a>
+
+<table class="table table-bordered">
+    <thead>
+        <tr>
+            <th>Tên Role</th>
+            <th width="200">Hành động</th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var r in Model)
+        {
+            <tr>
+                <td>@r.Name</td>
+                <td>
+                    <a asp-action="Edit" asp-route-id="@r.Id"
+                       class="btn btn-warning btn-sm">Sửa</a>
+
+                    <a asp-action="Delete" asp-route-id="@r.Id"
+                       class="btn btn-danger btn-sm"
+                       onclick="return confirm('Xóa role này?')">
+                        Xóa
+                    </a>
+                </td>
+            </tr>
+        }
+    </tbody>
+</table>
